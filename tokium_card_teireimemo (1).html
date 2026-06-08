@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOKIUMビジネスカード 部内推進メモ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal-50: #E1F5EE;
+      --teal-100: #9FE1CB;
+      --teal-600: #0F6E56;
+      --teal-700: #085041;
+      --amber-50: #FAEEDA;
+      --amber-100: #FAC775;
+      --amber-600: #854F0B;
+      --amber-800: #633806;
+      --purple-50: #EEEDFE;
+      --purple-100: #CECBF6;
+      --purple-600: #534AB7;
+      --purple-800: #3C3489;
+      --blue-50: #E6F1FB;
+      --blue-600: #185FA5;
+      --gray-50: #F8F7F4;
+      --gray-100: #F1EFE8;
+      --gray-200: #D3D1C7;
+      --gray-400: #888780;
+      --gray-600: #5F5E5A;
+      --gray-900: #2C2C2A;
+      --text-primary: #1a1a18;
+      --text-secondary: #5F5E5A;
+      --text-muted: #888780;
+      --border: #D3D1C7;
+      --surface: #FFFFFF;
+      --bg: #F8F7F2;
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.75;
+      min-height: 100vh;
+      padding: 2.5rem 1rem;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .header-left { }
+    .header-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--teal-50);
+      color: var(--teal-600);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .header-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .header-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: 'DM Mono', monospace;
+    }
+    .header-right {
+      background: var(--gray-900);
+      color: #F8F7F2;
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      text-align: right;
+      line-height: 1.6;
+      flex-shrink: 0;
+      margin-left: 1.5rem;
+    }
+    .header-right strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* ── Section ── */
+    .section {
+      margin-bottom: 2rem;
+    }
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-family: 'DM Mono', monospace;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 10px;
+    }
+    .card.accent-teal  { border-left: 3px solid #1D9E75; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+    .card.accent-amber { border-left: 3px solid #BA7517; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+    .card.accent-purple{ border-left: 3px solid #7F77DD; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card-body {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+    .card-body strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    /* ── Badges ── */
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+    .badge-teal   { background: var(--teal-50);   color: var(--teal-600); }
+    .badge-amber  { background: var(--amber-50);  color: var(--amber-600); }
+    .badge-purple { background: var(--purple-50); color: var(--purple-600); }
+    .badge-gray   { background: var(--gray-100);  color: var(--gray-600); }
+
+    /* ── Two-column grid ── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .grid-2 .card { margin-bottom: 0; height: 100%; }
+
+    /* ── Highlight box ── */
+    .highlight-box {
+      background: var(--gray-100);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--text-primary);
+    }
+    .highlight-box strong { font-weight: 700; }
+    .highlight-box .muted { color: var(--text-muted); font-size: 12px; }
+
+    /* ── Talk flow ── */
+    .talk-flow {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .talk-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 0.875rem 1.25rem;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .talk-step:last-child { border-bottom: none; }
+    .talk-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gray-900);
+      color: #F8F7F2;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: 'DM Mono', monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .talk-text {
+      font-size: 13px;
+      color: var(--text-primary);
+      line-height: 1.7;
+      flex: 1;
+    }
+    .talk-text .sub {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .talk-cta .talk-num {
+      background: #1D9E75;
+    }
+
+    /* ── Divider ── */
+    hr { border: none; border-top: 1px solid var(--border); margin: 1.75rem 0; }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: 'DM Mono', monospace;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .header { flex-direction: column; gap: 1rem; }
+      .header-right { margin-left: 0; width: 100%; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <div class="header-tag">💳 部内推進メモ</div>
+      <div class="header-title">TOKIUMビジネスカード<br>訴求のポイント</div>
+      <div class="header-sub">2026.06 · CR課 推進担当</div>
+    </div>
+    <div class="header-right">
+      <strong>優先訴求</strong>
+      パーチェシングカード<br>
+      （バーチャル）
+    </div>
+  </div>
+
+  <!-- 大前提 -->
+  <div class="section">
+    <div class="section-label">まず押さえてほしいこと</div>
+    <div class="card accent-teal">
+      <div class="card-title"><span class="badge badge-teal">大前提</span>「カードを売る」話じゃない</div>
+      <div class="card-body">
+        「法人カード＝リアルカードのコーポレートカード」とイメージされがち。TOKIUMカードの本命は<strong>バーチャルのパーチェシングカード</strong>。<br>
+        「カード導入しませんか？」ではなく、<strong>「TOKIUMインボイスで管理できる支払いの幅を広げませんか？」</strong>というフレームで話すこと。
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- どちらを訴求するか -->
+  <div class="section">
+    <div class="section-label">どちらを優先して訴求するか</div>
+    <div class="grid-2">
+      <div class="card accent-purple">
+        <div class="card-title"><span class="badge badge-purple">第一優先</span> パーチェシング</div>
+        <div class="card-body">
+          部署・購買単位での支払い。決済額が大きく、TIとの一元管理が刺さりやすい。<br><br>
+          <strong>→ バーチャルカードなので紛失リスクの懸念もなし。</strong>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="badge badge-gray">第二・併用</span> コーポレート</div>
+        <div class="card-body">
+          個人持ちの会社カード用途。銀行系カードとの関係がある場合は<br>
+          <strong>「銀行との関係はそのまま＋パーチェシングを追加」</strong>で並行提案。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- よくある反応と切り返し -->
+  <div class="section">
+    <div class="section-label">よくある反応と切り返し</div>
+    <div class="card accent-amber">
+      <div class="card-title"><span class="badge badge-amber">注意</span>「もうカード持ってるので」</div>
+      <div class="card-body">
+        → コーポレートカードとパーチェシングカードは<strong>別物</strong>と説明。<br>
+        「請求書以外のカード払い（広告費・SaaS・備品購買など）をTIと一元管理できますよ」と返す。
+      </div>
+    </div>
+    <div class="card accent-amber">
+      <div class="card-title"><span class="badge badge-amber">注意</span>「銀行系カードと切り替えは難しい」</div>
+      <div class="card-body">
+        → <strong>切り替えではなく「追加」</strong>として提案。銀行との関係を壊さず、パーチェシング用途だけTOKIUMに乗せるイメージ。
+      </div>
+    </div>
+    <div class="card accent-amber">
+      <div class="card-title"><span class="badge badge-amber">注意</span>「リアルカードじゃないと使いにくい」</div>
+      <div class="card-body">
+        → パーチェシングはオンライン決済・定額引落など<strong>バーチャル前提の用途</strong>が中心。リアルカードの懸念が出たらコーポレート用途と混同されている可能性大。
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- 必ず聞くこと -->
+  <div class="section">
+    <div class="section-label">必ず聞いてほしいこと（共通）</div>
+    <div class="highlight-box">
+      興味を持ってもらえたら、<strong>おおよその決済額</strong>を確認！<br><br>
+      · <strong>すでにカードを使っている場合</strong> → 現在の月間・年間決済額<br>
+      · <strong>まだ使っていない場合</strong> → カード決済に回せそうな金額（概算でOK）<br><br>
+      <span class="muted">精度は問わないので「だいたいどのくらいですか？」くらいの温度感でOKです。</span>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- トークの流れ -->
+  <div class="section">
+    <div class="section-label">トークの流れイメージ</div>
+    <div class="talk-flow">
+      <div class="talk-step">
+        <div class="talk-num">1</div>
+        <div class="talk-text">
+          「TIを使ってらっしゃるので、ちょっとご紹介したいものがあって」
+          <span class="sub">TIユーザーとしての文脈を先に置く</span>
+        </div>
+      </div>
+      <div class="talk-step">
+        <div class="talk-num">2</div>
+        <div class="talk-text">
+          「請求書以外のカード払いってありますよね？それも一緒に管理できるようになるんですよ」
+          <span class="sub">パーチェシング用途を想起させる</span>
+        </div>
+      </div>
+      <div class="talk-step">
+        <div class="talk-num">3</div>
+        <div class="talk-text">
+          「部署単位で使えるバーチャルカードで、バラバラな明細がTIに集約されるイメージです」
+          <span class="sub">リアルカード懸念を先に打ち消す</span>
+        </div>
+      </div>
+      <div class="talk-step talk-cta">
+        <div class="talk-num">4</div>
+        <div class="talk-text">
+          「ちなみに今どのくらいカード払いされてますか？」
+          <span class="sub">← ここで決済額確認。概算でOK</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span>TOKIUM CR課 · 推進担当作成</span>
+    <span>2026.06</span>
+  </div>
+
+</div>
+</body>
+</html>
